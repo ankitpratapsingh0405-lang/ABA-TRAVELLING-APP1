@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ABA TRIP — Explore • Book • Enjoy</title>
+  <link rel="stylesheet" href="style2.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- OPENING SPLASH / LOGO ANIMATION -->
+  <div id="splash">
+    <div class="splash-inner">
+      <svg class="logo-svg" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+        <text x="0" y="45" font-family="Playfair Display, serif" font-size="40" fill="none" stroke="#fff" stroke-width="1.5">ABA <tspan fill="#ff7a59">TRIP</tspan></text>
+      </svg>
+      <div class="loader-bar"><div class="loader-progress" id="loaderProgress"></div></div>
+      <p class="splash-tag">Plan • Book • Explore — Built by Ankit Pratap Singh</p>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-row">
+      <div class="brand">
+        <div class="logo">
+          <span class="logo-mark"><i class="fa-solid fa-location-dot"></i></span>
+          <span class="logo-text">ABA <span class="accent">TRIP</span></span>
+        </div>
+        <div class="brand-sub">Travel • Hotels • Food • Transport</div>
+      </div>
+
+      <nav class="main-nav" role="navigation">
+        <a href="#discover">Discover</a>
+        <a href="#book">Book</a>
+        <a href="#deals">Deals</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn ghost" id="signBtn">Sign In</button>
+        <button class="btn primary" id="bookBtn">Book Now</button>
+        <button class="burger" id="burger"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO (parallax image) -->
+  <section class="hero" id="home">
+    <div class="hero-media" style="background-image:url('https://images.pexels.com/photos/158607/cairn-fog-mystical-background-158607.jpeg?auto=compress&w=1600')"></div>
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <h1>Find hotels, restaurants & travel near <span class="highlight">Hindustan College, Farah</span></h1>
+      <p class="lead">Compare deals, read verified reviews & book instantly. Student-friendly plans included.</p>
+
+      <form id="searchForm" class="search-bar">
+        <div class="field">
+          <label for="where">Where</label>
+          <input id="where" type="text" value="Hindustan College, Farah" />
+        </div>
+        <div class="field small">
+          <label for="checkin">Check-in</label>
+          <input id="checkin" type="date" />
+        </div>
+        <div class="field small">
+          <label for="checkout">Check-out</label>
+          <input id="checkout" type="date" />
+        </div>
+        <div class="field small">
+          <label for="guests">Guests</label>
+          <select id="guests"><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+        </div>
+        <button class="btn primary" type="submit">Search</button>
+      </form>
+
+      <div class="hero-chips" aria-hidden>
+        <button class="chip active" data-type="hotels"><i class="fa-solid fa-hotel"></i> Hotels</button>
+        <button class="chip" data-type="restaurants"><i class="fa-solid fa-utensils"></i> Restaurants</button>
+        <button class="chip" data-type="malls"><i class="fa-solid fa-shop"></i> Malls</button>
+        <button class="chip" data-type="flights"><i class="fa-solid fa-plane"></i> Flights</button>
+        <button class="chip" data-type="trains"><i class="fa-solid fa-train"></i> Trains</button>
+        <button class="chip" data-type="cabs"><i class="fa-solid fa-car"></i> Cabs</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <!-- STATS -->
+    <section class="container stats">
+      <div class="stat"> <strong>200K+</strong> travellers </div>
+      <div class="stat"> <strong>60K+</strong> hotels listed </div>
+      <div class="stat"> <strong>150+</strong> cities </div>
+      <div class="stat"> <strong>24/7</strong> support </div>
+    </section>
+
+    <!-- DISCOVER & MAP -->
+    <section id="discover" class="container discover">
+      <aside class="filters">
+        <h3>Filters</h3>
+        <label><input type="checkbox" checked id="freeCancel"> Free cancellation</label>
+        <label><input type="checkbox" id="breakfast"> Breakfast</label>
+        <label><input type="checkbox" id="pet"> Pet friendly</label>
+
+        <h4>Price (₹)</h4>
+        <div class="price-row">
+          <input id="priceRange" type="range" min="200" max="10000" value="3000">
+          <div class="price-value">₹ <span id="priceVal">3000</span></div>
+        </div>
+
+        <h4>Sort by</h4>
+        <select id="sortBy"><option>Recommended</option><option>Price: Low to High</option><option>Rating</option></select>
+      </aside>
+
+      <section class="results">
+        <div class="results-grid" id="resultsGrid">
+          <!-- Card 1: Hotel -->
+          <article class="card" data-type="hotel">
+            <div class="card-media"><img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&w=1200" alt="hotel"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Hindustan Residency</h3>
+                <div class="badge">Hotel</div>
+              </div>
+              <p class="meta">Near Hindustan College, Farah • 0.6 km</p>
+              <div class="row">
+                <div class="rating">4.7 ★ <span class="muted">(1,240)</span></div>
+                <div class="price">₹2,199<span class="muted"> / night</span></div>
+              </div>
+              <p class="desc">Comfort stay with free Wi-Fi & breakfast. Student discounts available.</p>
+              <div class="card-actions">
+                <button class="btn ghost" data-action="details">Details</button>
+                <button class="btn primary" data-action="book">Book</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Restaurant -->
+          <article class="card" data-type="restaurant">
+            <div class="card-media"><img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&w=1200" alt="restaurant"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Spice Junction</h3>
+                <div class="badge orange">Restaurant</div>
+              </div>
+              <p class="meta">Old Road, Farah • 400 m</p>
+              <div class="row">
+                <div class="rating">4.5 ★ <span class="muted">(800)</span></div>
+                <div class="price">Avg ₹250<span class="muted"> / person</span></div>
+              </div>
+              <p class="desc">Local favorites — thali, snacks & sweets. Fast service.</p>
+              <div class="card-actions">
+                <button class="btn ghost" data-action="menu">Menu</button>
+                <button class="btn primary" data-action="reserve">Reserve</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Mall -->
+          <article class="card" data-type="mall">
+            <div class="card-media"><img src="https://images.pexels.com/photos/374870/pexels-photo-374870.jpeg?auto=compress&w=1200" alt="mall"></div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>Farah Square Mall</h3>
+                <div class="badge violet">Mall</div>
+              </div>
+              <p class="meta">High Street • 1.8 km</p>
+              <div class="row">
+                <div class="rating">4.3 ★ <span class="muted">(2,100)</span></div>
+                <div class="price muted">Open Now</div>
+              </div>
+              <p class="desc">Shopping, cinema & food court. Great evening spot.</p>
+              <div class="card-actions">
+                <button class="btn ghost" data-action="map">Map</button>
+                <button class="btn primary" data-action="visit">Visit</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- more cards... replicate or JS-add -->
+        </div>
+
+        <aside class="map-frame">
+          <iframe
+            title="Mathura Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.8395630568!2d77.4502!3d27.4924!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39739e3f0a0033bb%3A0x3f3b0f49c7aed9fb!2sMathura%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1626379629179!5m2!1sen!2sin"
+            loading="lazy"></iframe>
+        </aside>
+      </section>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section id="book" class="container booking">
+      <div class="section-header">
+        <h2>Book Travel</h2>
+        <p>Flights, Trains & Cabs — quick comparison with student-friendly fares.</p>
+      </div>
+
+      <div class="booking-grid">
+        <div class="booking-card plane">
+          <div class="icon"><i class="fa-solid fa-plane"></i></div>
+          <h3>Flights</h3>
+          <p>Search low fares & book with ease.</p>
+          <div class="inline-inputs">
+            <input placeholder="From (e.g., Lucknow)" aria-label="from">
+            <input placeholder="To (e.g., Delhi)" aria-label="to">
+            <button class="btn primary">Search Flights</button>
+          </div>
+        </div>
+
+        <div class="booking-card train">
+          <div class="icon"><i class="fa-solid fa-train"></i></div>
+          <h3>Trains</h3>
+          <p>PNR, availability & e-tickets.</p>
+          <div class="inline-inputs">
+            <input placeholder="From Station" aria-label="from-station">
+            <input placeholder="To Station" aria-label="to-station">
+            <button class="btn primary">Search Trains</button>
+          </div>
+        </div>
+
+        <div class="booking-card cab">
+          <div class="icon"><i class="fa-solid fa-car"></i></div>
+          <h3>Cabs</h3>
+          <p>Local rides & intercity cabs.</p>
+          <div class="inline-inputs">
+            <input placeholder="Pickup (Hindustan College)" aria-label="pickup" value="Hindustan College, Farah">
+            <input placeholder="Drop" aria-label="drop">
+            <button class="btn primary">Book Cab</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="deals">
+        <h4>Latest Offers</h4>
+        <ul>
+          <li>Student Discount: Extra 10% on hotels (use student ID)</li>
+          <li>Early-bird flight discounts up to 25%</li>
+          <li>Free cancellation within 24 hours for select hotels</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FOOD PRICE CALCULATOR -->
+    <section class="container cost-calc">
+      <div class="calc-left">
+        <h3>Estimate Food Cost</h3>
+        <p>Choose number of people & average meal price to estimate your outing cost</p>
+        <div class="calc-controls">
+          <label>People: <input id="peeps" type="number" min="1" value="2"></label>
+          <label>Avg per person (₹): <input id="avgPrice" type="number" min="50" value="250"></label>
+          <button class="btn primary" id="calcBtn">Calculate</button>
+        </div>
+        <div class="calc-result" id="calcResult">Total: ₹ <span>500</span></div>
+      </div>
+      <div class="calc-right">
+        <img src="https://images.pexels.com/photos/302680/pexels-photo-302680.jpeg?auto=compress&w=800" alt="food">
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="container gallery">
+      <h2>Gallery & Videos</h2>
+      <div class="media-grid">
+        <figure><img src="https://images.pexels.com/photos/21014/pexels-photo.jpg?auto=compress&w=1200" alt="coast"><figcaption>Coastal Sunset</figcaption></figure>
+        <figure><img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&w=1200" alt="city"><figcaption>City Skyline</figcaption></figure>
+        <figure class="video"><video controls src="https://cdn.coverr.co/videos/coverr-calm-river-in-a-remote-landscape-148?token=eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MTQ4LCJleHAiOjE3MDQ3Nzc1NzgsImlhdCI6MTY5Nzc3NzU3OH0.xxxxxx"></video><figcaption>Scenic River</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="container testimonials">
+      <h2>Traveler Reviews</h2>
+      <div class="testi-grid">
+        <blockquote>"Fast booking, saved money during semester break!"<cite>- Riya, Student</cite></blockquote>
+        <blockquote>"Service was superb and hotel was fantastic."<cite>- Aman</cite></blockquote>
+        <blockquote>"Great food recommendations near college."<cite>- Priya</cite></blockquote>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="container faq">
+      <h2>FAQ</h2>
+      <div class="accordion">
+        <div class="acc-item">
+          <button class="acc-btn">How do refunds work?</button>
+          <div class="acc-panel">Refunds processed within 7-14 business days to original payment method.</div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-btn">Can I change booking dates?</button>
+          <div class="acc-panel">Yes, subject to provider policy. Use Manage Booking or contact support.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA / Newsletter -->
+    <section class="cta-strip">
+      <div class="container">
+        <h3>Get student offers & travel alerts</h3>
+        <div class="subscribe">
+          <input placeholder="Your email" id="newsEmail">
+          <button class="btn primary" id="subBtn">Subscribe</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contact" class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h4>ABA TRIP</h4>
+        <p>Built & maintained by <strong>Ankit Pratap Singh</strong><br>B.Tech 2nd Year — Hindustan College of Science & Technology, Mathura</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Email: <a href="mailto:ankit@abatrip.com">ankit@abatrip.com</a><br>Phone: +91 90000 00000</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <p><a href="#">Instagram</a> • <a href="#">Twitter</a> • <a href="#">LinkedIn</a></p>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> ABA TRIP</div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close" id="closeModal">&times;</button>
+      <h3 id="modalTitle">Book Now</h3>
+      <form id="bookingForm">
+        <div class="form-row"><label>Name</label><input required placeholder="Full name"></div>
+        <div class="form-row"><label>Contact</label><input required placeholder="Email or phone"></div>
+        <div class="form-row"><label>Payment</label>
+          <select><option>Credit / Debit</option><option>UPI</option><option>Netbanking</option></select>
+        </div>
+        <div class="form-actions">
+          <button class="btn primary" type="submit">Confirm (Demo)</button>
+          <button class="btn ghost" type="button" id="cancelBooking">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SIMPLE SCRIPTS for interactions -->
+  <script>
+    // Remove splash after simulated loading
+    (function(){
+      const splash = document.getElementById('splash');
+      const progress = document.getElementById('loaderProgress');
+      let p=0;
+      const t = setInterval(()=>{ p+=4; progress.style.width = p + '%'; if(p>=100){ clearInterval(t); splash.classList.add('hide'); setTimeout(()=>splash.remove(),600); } }, 50);
+    })();
+
+    // dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // price range update
+    const priceRange = document.getElementById('priceRange');
+    const priceVal = document.getElementById('priceVal');
+    priceRange.addEventListener('input', ()=> priceVal.textContent = priceRange.value);
+
+    // basic card actions (delegated)
+    document.getElementById('resultsGrid').addEventListener('click', (e)=>{
+      const action = e.target.closest('[data-action]')?.getAttribute('data-action');
+      if(!action) return;
+      const card = e.target.closest('.card');
+      const title = card?.querySelector('h3')?.textContent || 'Item';
+      if(action==='book' || action==='reserve'){ openModal('Book — '+title); }
+      if(action==='details'){ alert('Show details for ' + title); }
+      if(action==='menu'){ alert('Open menu for ' + title); }
+      if(action==='map') { alert('Open map (demo)'); }
+    });
+
+    // modal functions
+    const modal = document.getElementById('modal'), modalTitle = document.getElementById('modalTitle');
+    function openModal(title){ modalTitle.textContent = title; modal.setAttribute('aria-hidden','false'); modal.classList.add('show'); }
+    document.getElementById('closeModal').addEventListener('click', ()=>{ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); });
+    document.getElementById('cancelBooking').addEventListener('click', ()=>{ modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); });
+    document.getElementById('bookingForm').addEventListener('submit', (ev)=>{ ev.preventDefault(); alert('Booking confirmed (demo)'); modal.classList.remove('show'); modal.setAttribute('aria-hidden','true'); });
+
+    // calc
+    document.getElementById('calcBtn').addEventListener('click', ()=>{
+      const ppl = parseInt(document.getElementById('peeps').value||1,10);
+      const avg = parseInt(document.getElementById('avgPrice').value||250,10);
+      const total = ppl*avg;
+      document.getElementById('calcResult').querySelector('span').textContent = total;
+    });
+
+    // accordion
+    document.querySelectorAll('.acc-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=> {
+        const panel = btn.nextElementSibling;
+        document.querySelectorAll('.acc-panel').forEach(p=> { if(p!==panel) p.style.maxHeight = null; });
+        panel.style.maxHeight = panel.style.maxHeight ? null : panel.scrollHeight + 'px';
+      });
+    });
+
+    // search demo
+    document.getElementById('searchForm').addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      document.getElementById('bookBtn').classList.add('pulse');
+      setTimeout(()=>document.getElementById('bookBtn').classList.remove('pulse'),900);
+      alert('Search performed (demo). Results filtered by your inputs.');
+    });
+
+    // small responsive nav
+    document.getElementById('burger')?.addEventListener('click', ()=> document.querySelector('.main-nav').classList.toggle('open'));
+  </script>
+
+</body>
+</html>
